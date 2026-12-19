@@ -5,6 +5,7 @@ public class Character  {
     private final String name;
     private final Inventory inventory;
     private int attackBonus = 0;
+    private int temporaryBonus = 0;
     public Character(int id , String name) {
         this.id = id;
 
@@ -44,7 +45,7 @@ public class Character  {
     }
 
     public int getAttackBonus() {
-        return attackBonus;
+        return attackBonus + temporaryBonus;
     }
 
     public void increaseAttackBonus(int amount) {
@@ -52,6 +53,25 @@ public class Character  {
             throw new IllegalArgumentException("Ошибка Усиление должно быть положительным ");
         }
         this.attackBonus += amount;
+    }
+
+    public void addTemporaryBonus(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("????? ?????? ???? ?????????????");
+        }
+        temporaryBonus += amount;
+    }
+
+    public void endTemporaryEffects() {
+        temporaryBonus = 0;
+    }
+
+    public int getCurrentBonus(AbilitySource... sources) {
+        int result = attackBonus + temporaryBonus;
+        for (AbilitySource source : sources) {
+            result += source.getAttackBonus();
+        }
+        return result;
     }
 
     public List<QuestItemSnapshot> createInventorySnapshot() {

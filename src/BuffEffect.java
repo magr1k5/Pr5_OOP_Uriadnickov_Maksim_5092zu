@@ -5,7 +5,7 @@ public class BuffEffect implements EffectPolicy {
         if (item == null) throw new IllegalArgumentException("...");
         int bonus = (int) item.getBaseValue();
         if (bonus > 0) {
-            character.increaseAttackBonus(bonus);
+            character.addTemporaryBonus(bonus);
             System.out.println("Предмет " + item.getName() + " усиливает персонажа на " + bonus);
         }
     }

@@ -50,8 +50,11 @@ public class Main {
         System.out.println(fromSword);   // ItemAbilitySource{...}
         System.out.println(fromSkill);   // SkillAbilitySource{...}
 
-        int totalBonus = fromSword.getAttackBonus() + fromSkill.getAttackBonus();
+        int totalBonus = hero.getCurrentBonus(fromSword, fromSkill);
         System.out.println("Суммарный бонус от источников: " + totalBonus);
+
+        hero.endTemporaryEffects();
+        System.out.println("????? ????? ?????????? ????????: " + hero.getCurrentBonus(fromSword, fromSkill));
 
         List<EffectPolicy> policies = new ArrayList<>();
         policies.add(new BuffEffect());
